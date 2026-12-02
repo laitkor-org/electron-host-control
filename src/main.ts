@@ -49,6 +49,10 @@ const createWindow = () => {
     height: 600,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
+      // Security: explicit even where these match Electron's defaults.
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
     },
   });
 
