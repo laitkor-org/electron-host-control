@@ -1,8 +1,55 @@
+/* Full-height column: header, growing main, footer pinned to the bottom. */
+html,
 body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
-    sans-serif;
-  margin: auto;
-  max-width: 38rem;
-  padding: 2rem;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+header {
+  background: #eceff3;
+  border-bottom: 1px solid #d0d4da;
+  padding: 20px 24px;
+  font-size: 22px;
+}
+
+/* Buttons centred both ways in the remaining space. */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+button {
+  background: #efefef;
+  border: 1px solid #8f8f8f;
+  border-radius: 3px;
+  padding: 10px 24px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #e2e2e2;
+}
+
+/* Dimmed while a request is pending. */
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+footer {
+  border-top: 1px solid #d0d4da;
+  padding: 12px 24px;
+  font-size: 15px;
+  color: #333;
 }

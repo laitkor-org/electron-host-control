@@ -2,11 +2,16 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Hello World!</title>
+    <title>Electron Demo</title>
   </head>
   <body>
-    <h1>💖 Hello World!</h1>
-    <p>Welcome to your Electron application.</p>
+    <header id="status-panel">Status: …</header>
+    <main>
+      <button id="btn-start" type="button">Start</button>
+      <button id="btn-stop" type="button">Stop</button>
+      <button id="btn-status" type="button">Status</button>
+    </main>
+    <footer id="ip-footer">Public IP: …</footer>
     <script type="module" src="/src/renderer.ts"></script>
   </body>
 </html>
