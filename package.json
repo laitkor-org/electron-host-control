@@ -3,12 +3,12 @@
   "productName": "Electron Demo",
   "version": "1.0.0",
   "private": true,
-  "description": "My Electron application description",
+  "description": "Desktop app to start/stop a host and show its public IP (version 1: mocked).",
   "keywords": [],
-  "license": "MIT",
+  "license": "UNLICENSED",
   "author": {
-    "name": "",
-    "email": ""
+    "name": "jay",
+    "email": "jay@laitkor.com"
   },
   "main": ".vite/build/main.cjs",
   "scripts": {
@@ -18,15 +18,14 @@
     "release": "electron-forge release",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt --write",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "make:mac": "electron-forge make --platform=darwin --arch=arm64",
+    "make:win": "electron-forge make --platform=win32 --arch=x64"
   },
   "devDependencies": {
     "@electron-forge/cli": "^8.0.1",
-    "@electron-forge/maker-deb": "^8.0.1",
-    "@electron-forge/maker-rpm": "^8.0.1",
+    "@electron-forge/maker-dmg": "^8.0.1",
     "@electron-forge/maker-squirrel": "^8.0.1",
-    "@electron-forge/maker-zip": "^8.0.1",
-    "@electron-forge/plugin-auto-unpack-natives": "^8.0.1",
     "@electron-forge/plugin-fuses": "^8.0.1",
     "@electron-forge/plugin-vite": "^8.0.1",
     "@electron/fuses": "^2.1.3",

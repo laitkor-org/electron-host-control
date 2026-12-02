@@ -1,22 +1,25 @@
 import type { ForgeConfig } from '@electron-forge/shared-types';
 import { MakerSquirrel } from '@electron-forge/maker-squirrel';
-import { MakerZIP } from '@electron-forge/maker-zip';
-import { MakerDeb } from '@electron-forge/maker-deb';
-import { MakerRpm } from '@electron-forge/maker-rpm';
+import { MakerDMG } from '@electron-forge/maker-dmg';
 import { VitePlugin } from '@electron-forge/plugin-vite';
 import { FusesPlugin } from '@electron-forge/plugin-fuses';
 import { FuseV1Options, FuseVersion } from '@electron/fuses';
 
 const config: ForgeConfig = {
   packagerConfig: {
+    executableName: 'ElectronDemo',
+    // TODO(client): change to your own reverse-DNS bundle ID.
+    appBundleId: 'com.example.electronhostcontrol',
     asar: true,
   },
   rebuildConfig: {},
+  // Installers are unsigned, so Windows SmartScreen and macOS Gatekeeper will warn.
   makers: [
-    new MakerSquirrel({}),
-    new MakerZIP({}, ['darwin']),
-    new MakerRpm({}),
-    new MakerDeb({}),
+    new MakerDMG({}, ['darwin']),
+    new MakerSquirrel(
+      { name: 'ElectronDemo', setupExe: 'ElectronDemo-Setup.exe' },
+      ['win32'],
+    ),
   ],
   plugins: [
     new VitePlugin({
